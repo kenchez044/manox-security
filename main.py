@@ -20,6 +20,15 @@ from reportlab.lib.enums import TA_CENTER, TA_LEFT
 app = Flask(__name__)
 
 app.secret_key = os.getenv("MANOX_SECRET_KEY")
+@app.route("/google9e1ee3347d9be71c.html")
+def google_verification():
+    file_path = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        "google9e1ee3347d9be71c.html"
+    )
+
+    with open(file_path, "r", encoding="utf-8") as file:
+        return make_response(file.read())
 
 
 # ==========================================
