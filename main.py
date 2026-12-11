@@ -38,6 +38,18 @@ def google_verification():
 @app.route("/")
 def home():
     return render_template("index.html")
+@app.route("/sitemap.xml")
+def sitemap():
+    xml = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>https://manox-security.onrender.com/</loc>
+    </url>
+</urlset>
+"""
+    response = make_response(xml)
+    response.headers["Content-Type"] = "application/xml"
+    return response
 
 
 # ==========================================
