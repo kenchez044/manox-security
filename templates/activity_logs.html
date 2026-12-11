@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Activity Logs | MANOX SECURITY</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        .header {
+            background: #071a35;
+            color: white;
+            padding: 25px 30px;
+            border-bottom: 5px solid #c99a32;
+        }
+
+        .header h1 {
+            color: #c99a32;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 14px;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .top-actions {
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 18px;
+            background: #071a35;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-right: 8px;
+        }
+
+        .btn:hover {
+            background: #c99a32;
+            color: #071a35;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 9px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            overflow-x: auto;
+        }
+
+        .card h2 {
+            color: #071a35;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th {
+            background: #071a35;
+            color: #c99a32;
+            padding: 15px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background: #f8f9fb;
+        }
+
+        .action {
+            font-weight: bold;
+            color: #071a35;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 35px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        @media(max-width: 700px) {
+            .container {
+                padding: 15px;
+            }
+
+            .header {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>MANOX SECURITY</h1>
+        <p>Your Safety, Our Priority</p>
+        <p>Administrator Activity Monitoring Centre</p>
+    </div>
+
+    <div class="container">
+
+        <div class="top-actions">
+            <a href="/admin/dashboard" class="btn">
+                Back to Dashboard
+            </a>
+
+            <a href="/admin/logout" class="btn">
+                Logout
+            </a>
+        </div>
+
+        <div class="card">
+
+            <h2>Administrator Activity Logs</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Log ID</th>
+                        <th>Administrator</th>
+                        <th>Action</th>
+                        <th>Description</th>
+                        <th>IP Address</th>
+                        <th>Date & Time</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for log in logs %}
+
+                    <tr>
+                        <td>{{ log.log_id }}</td>
+
+                        <td>{{ log.admin_name }}</td>
+
+                        <td class="action">
+                            {{ log.action }}
+                        </td>
+
+                        <td>{{ log.description }}</td>
+
+                        <td>{{ log.ip_address or 'N/A' }}</td>
+
+                        <td>{{ log.created_at }}</td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="6" class="empty">
+                            No administrator activities recorded yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="footer">
+            &copy; 2026 MANOX GLOBAL SECURITY SERVICES LIMITED.
+            All Rights Reserved.
+        </div>
+
+    </div>
+
+</body>
+</html>

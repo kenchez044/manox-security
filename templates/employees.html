@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Management | MANOX SECURITY</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f5f9;
+            color: #222;
+        }
+
+        header {
+            background: #071a35;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            color: #d4af37;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            background: #d4af37;
+            padding: 10px 16px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .page-title {
+            margin-bottom: 20px;
+            color: #071a35;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .card h3 {
+            color: #071a35;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        input, select {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+            width: 100%;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #d4af37;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            padding: 11px 18px;
+            font-weight: bold;
+        }
+
+        .primary-btn {
+            background: #071a35;
+            color: white;
+            margin-top: 20px;
+        }
+
+        .primary-btn:hover {
+            background: #d4af37;
+            color: #071a35;
+        }
+
+        .edit-btn {
+            background: #d4af37;
+            color: #071a35;
+        }
+
+        .delete-btn {
+            background: #b42318;
+            color: white;
+        }
+
+        .cancel-btn {
+            background: #777;
+            color: white;
+            margin-top: 20px;
+            margin-left: 8px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: #071a35;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f7f8fa;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .actions form {
+            display: inline;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .active {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .inactive {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .on-leave {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+
+        #editSection {
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #071a35;
+            color: white;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 650px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>MANOX SECURITY</h2>
+
+    <a href="/admin/dashboard">Back to Dashboard</a>
+</header>
+
+
+<div class="container">
+
+    <h2 class="page-title">Employee Management</h2>
+
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+
+    <!-- REGISTER EMPLOYEE -->
+
+    <div class="card">
+
+        <h3>Register New Employee</h3>
+
+        <form method="POST" action="/admin/employees">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input
+                        type="text"
+                        name="full_name"
+                        placeholder="Enter employee's full name"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input
+                        type="tel"
+                        name="phone"
+                        placeholder="Enter phone number"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Enter email address"
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label>Job Title</label>
+                    <input
+                        type="text"
+                        name="job_title"
+                        placeholder="e.g. Operations Manager"
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label>Department</label>
+
+                    <select name="department_id">
+                        <option value="">No department assigned</option>
+
+                        {% for department in departments %}
+                            <option value="{{ department.department_id }}">
+                                {{ department.department_name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Salary (KSh)</label>
+                    <input
+                        type="number"
+                        name="salary"
+                        min="0"
+                        step="0.01"
+                        placeholder="Enter salary"
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label>Employment Status</label>
+
+                    <select name="employment_status">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                        <option value="On Leave">On Leave</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Date Employed</label>
+                    <input
+                        type="date"
+                        name="date_employed"
+                    >
+                </div>
+
+            </div>
+
+
+            <button type="submit" class="primary-btn">
+                Register Employee
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- EMPLOYEE RECORDS -->
+
+    <div class="card">
+
+        <h3>Registered Employees</h3>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Full Name</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Job Title</th>
+                        <th>Department</th>
+                        <th>Salary (KSh)</th>
+                        <th>Status</th>
+                        <th>Date Employed</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+
+                <tbody>
+
+                    {% for employee in employees %}
+
+                        <tr>
+
+                            <td>{{ employee.employee_id }}</td>
+
+                            <td>{{ employee.full_name }}</td>
+
+                            <td>{{ employee.phone }}</td>
+
+                            <td>{{ employee.email or 'N/A' }}</td>
+
+                            <td>{{ employee.job_title or 'N/A' }}</td>
+
+                            <td>{{ employee.department_name or 'Not Assigned' }}</td>
+
+                            <td>
+                                {% if employee.salary is not none %}
+                                    {{ "%.2f"|format(employee.salary) }}
+                                {% else %}
+                                    N/A
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if employee.employment_status == 'Active' %}
+                                    <span class="status active">Active</span>
+
+                                {% elif employee.employment_status == 'Inactive' %}
+                                    <span class="status inactive">Inactive</span>
+
+                                {% else %}
+                                    <span class="status on-leave">
+                                        {{ employee.employment_status }}
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>{{ employee.date_employed or 'N/A' }}</td>
+
+
+                            <td>
+
+                                <div class="actions">
+
+                                    <button
+                                        type="button"
+                                        class="edit-btn"
+                                        onclick="editEmployee(this)"
+                                        data-id="{{ employee.employee_id }}"
+                                        data-name="{{ employee.full_name }}"
+                                        data-phone="{{ employee.phone }}"
+                                        data-email="{{ employee.email or '' }}"
+                                        data-job="{{ employee.job_title or '' }}"
+                                        data-department="{{ employee.department_id or '' }}"
+                                        data-salary="{{ employee.salary if employee.salary is not none else '' }}"
+                                        data-status="{{ employee.employment_status }}"
+                                        data-date="{{ employee.date_employed or '' }}"
+                                    >
+                                        Edit
+                                    </button>
+
+
+                                    <form
+                                        method="POST"
+                                        action="/admin/employees/delete/{{ employee.employee_id }}"
+                                        onsubmit="return confirm('Are you sure you want to delete this employee?');"
+                                    >
+                                        <button type="submit" class="delete-btn">
+                                            Delete
+                                        </button>
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% else %}
+
+                        <tr>
+                            <td colspan="10" class="empty-message">
+                                No employees have been registered yet.
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- EDIT EMPLOYEE -->
+
+    <div class="card" id="editSection">
+
+        <h3>Edit Employee Details</h3>
+
+        <form method="POST" id="editForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input
+                        type="text"
+                        name="full_name"
+                        id="edit_name"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input
+                        type="tel"
+                        name="phone"
+                        id="edit_phone"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input
+                        type="email"
+                        name="email"
+                        id="edit_email"
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label>Job Title</label>
+                    <input
+                        type="text"
+                        name="job_title"
+                        id="edit_job"
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label>Department</label>
+
+                    <select name="department_id" id="edit_department">
+                        <option value="">No department assigned</option>
+
+                        {% for department in departments %}
+                            <option value="{{ department.department_id }}">
+                                {{ department.department_name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Salary (KSh)</label>
+                    <input
+                        type="number"
+                        name="salary"
+                        id="edit_salary"
+                        min="0"
+                        step="0.01"
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label>Employment Status</label>
+
+                    <select name="employment_status" id="edit_status">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                        <option value="On Leave">On Leave</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Date Employed</label>
+                    <input
+                        type="date"
+                        name="date_employed"
+                        id="edit_date"
+                    >
+                </div>
+
+            </div>
+
+
+            <button type="submit" class="primary-btn">
+                Save Changes
+            </button>
+
+            <button
+                type="button"
+                class="cancel-btn"
+                onclick="closeEdit()"
+            >
+                Cancel
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<footer>
+    <p>MANOX GLOBAL SECURITY SERVICES LIMITED</p>
+    <p>Your Safety, Our Priority</p>
+</footer>
+
+
+<script>
+
+    function editEmployee(button) {
+
+        const employeeId = button.dataset.id;
+
+        document.getElementById("editForm").action =
+            "/admin/employees/update/" + employeeId;
+
+        document.getElementById("edit_name").value =
+            button.dataset.name;
+
+        document.getElementById("edit_phone").value =
+            button.dataset.phone;
+
+        document.getElementById("edit_email").value =
+            button.dataset.email;
+
+        document.getElementById("edit_job").value =
+            button.dataset.job;
+
+        document.getElementById("edit_department").value =
+            button.dataset.department;
+
+        document.getElementById("edit_salary").value =
+            button.dataset.salary;
+
+        document.getElementById("edit_status").value =
+            button.dataset.status;
+
+        document.getElementById("edit_date").value =
+            button.dataset.date;
+
+        const editSection = document.getElementById("editSection");
+
+        editSection.style.display = "block";
+
+        editSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+
+
+    function closeEdit() {
+
+        document.getElementById("editSection").style.display = "none";
+
+    }
+
+</script>
+
+</body>
+</html>

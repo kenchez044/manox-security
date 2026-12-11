@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administration | MANOX SECURITY</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        header {
+            background: #071a35;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 4px solid #c99a32;
+        }
+
+        header h1 {
+            color: #c99a32;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 13px;
+            color: #ddd;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .top-section h2 {
+            color: #071a35;
+        }
+
+        .back-button {
+            background: #071a35;
+            color: white;
+            padding: 11px 18px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .back-button:hover {
+            background: #c99a32;
+            color: #071a35;
+        }
+
+        .admin-card {
+            background: white;
+            padding: 28px;
+            margin-bottom: 25px;
+            border-radius: 9px;
+            border-left: 5px solid #c99a32;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .admin-card h3 {
+            color: #071a35;
+            margin-bottom: 12px;
+        }
+
+        .admin-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .admin-button {
+            display: inline-block;
+            background: #071a35;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .admin-button:hover {
+            background: #c99a32;
+            color: #071a35;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+
+            .admin-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>MANOX SECURITY</h1>
+        <p>Your Safety, Our Priority</p>
+    </header>
+
+    <div class="container">
+
+        <div class="top-section">
+            <h2>Administration Centre</h2>
+
+            <a href="/admin/dashboard" class="back-button">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+        <div class="admin-card">
+            <h3>Administrator Profile</h3>
+
+            <p>
+                View and manage your administrator account information,
+                including your name, username and email address.
+            </p>
+
+            <a href="/admin/profile" class="admin-button">
+                Manage Profile
+            </a>
+        </div>
+
+        <div class="admin-card">
+            <h3>Change Password</h3>
+
+            <p>
+                Update your administrator password to help protect
+                your MANOX SECURITY management system.
+            </p>
+
+            <a href="/admin/change-password" class="admin-button">
+                Change Password
+            </a>
+        </div>
+
+        <div class="admin-card">
+            <h3>Administrator Accounts</h3>
+
+            <p>
+                Create administrator and manager accounts
+                and view registered system users.
+            </p>
+
+            <a href="/admin/accounts" class="admin-button">
+                Manage Administrator Accounts
+            </a>
+        </div>
+
+        <div class="admin-card">
+            <h3>System Settings</h3>
+
+            <p>
+                Manage company information, contact details,
+                system configurations and administrative preferences.
+            </p>
+
+            <a href="/admin/system-settings" class="admin-button">
+                Manage System Settings
+            </a>
+        </div>
+
+        <div class="admin-card">
+            <h3>Reports & Statistics</h3>
+
+            <p>
+                View company statistics, client records, booking summaries,
+                security officer information, employee records and
+                payment reports.
+            </p>
+
+            <a href="/admin/reports" class="admin-button">
+                View Reports & Statistics
+            </a>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        &copy; 2026 MANOX GLOBAL SECURITY SERVICES LIMITED.
+        All Rights Reserved.
+    </div>
+
+</body>
+</html>

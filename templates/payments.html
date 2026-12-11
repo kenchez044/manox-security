@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payments Management | MANOX SECURITY</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f5f9;
+            color: #172033;
+        }
+
+        header {
+            background: #071a35;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header h1 {
+            color: #d4af37;
+            font-size: 23px;
+        }
+
+        header p {
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .container {
+            width: 94%;
+            max-width: 1450px;
+            margin: 30px auto;
+        }
+
+        .top-actions {
+            margin-bottom: 22px;
+        }
+
+        .back-button {
+            display: inline-block;
+            background: #071a35;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 6px;
+        }
+
+        .back-button:hover {
+            background: #d4af37;
+            color: #071a35;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            color: #071a35;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 12px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd2dc;
+            border-radius: 6px;
+            font-size: 14px;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #d4af37;
+        }
+
+        .submit-button {
+            background: #d4af37;
+            color: #071a35;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .submit-button:hover {
+            background: #071a35;
+            color: white;
+        }
+
+        .cancel-button {
+            background: #777;
+            color: white;
+            border: none;
+            padding: 13px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        th, td {
+            padding: 13px 11px;
+            border-bottom: 1px solid #e5e8ee;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        th {
+            background: #071a35;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f8f9fc;
+        }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .Paid {
+            background: #d8f5e2;
+            color: #16723b;
+        }
+
+        .Pending {
+            background: #fff0c2;
+            color: #8a6500;
+        }
+
+        .Failed {
+            background: #ffdede;
+            color: #a32323;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 7px;
+        }
+
+        .edit-button, .delete-button {
+            border: none;
+            padding: 8px 11px;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .edit-button {
+            background: #1769aa;
+        }
+
+        .delete-button {
+            background: #c62828;
+        }
+
+        .flash {
+            padding: 13px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .flash.success {
+            background: #d8f5e2;
+            color: #16723b;
+        }
+
+        .flash.error {
+            background: #ffdede;
+            color: #a32323;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+
+        @media(max-width: 700px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 17px;
+            }
+
+            header {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>MANOX SECURITY</h1>
+        <p>Your Safety, Our Priority</p>
+    </div>
+
+    <div>
+        <strong>Payments Management</strong>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="top-actions">
+        <a href="/admin/dashboard" class="back-button">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+
+    <!-- REGISTER / EDIT PAYMENT -->
+
+    <div class="card">
+
+        <h2 id="formTitle">Record New Payment</h2>
+
+        <form method="POST"
+              action="/admin/payments"
+              id="paymentForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="booking_id">Select Booking *</label>
+
+                    <select name="booking_id" id="booking_id" required>
+                        <option value="">-- Select Booking --</option>
+
+                        {% for booking in bookings %}
+                            <option value="{{ booking.booking_id }}">
+                                Booking #{{ booking.booking_id }}
+                                - {{ booking.full_name }}
+                                - {{ booking.service_type }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="amount">Payment Amount (KSh) *</label>
+
+                    <input type="number"
+                           name="amount"
+                           id="amount"
+                           min="0.01"
+                           step="0.01"
+                           placeholder="Enter payment amount"
+                           required>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="payment_method">Payment Method *</label>
+
+                    <select name="payment_method"
+                            id="payment_method"
+                            required>
+
+                        <option value="">-- Select Method --</option>
+
+                        {% for method in payment_methods %}
+                            <option value="{{ method }}">
+                                {{ method }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="payment_status">Payment Status *</label>
+
+                    <select name="payment_status"
+                            id="payment_status"
+                            required>
+
+                        {% for status in payment_statuses %}
+                            <option value="{{ status }}">
+                                {{ status }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="transaction_reference">
+                        Transaction Reference
+                    </label>
+
+                    <input type="text"
+                           name="transaction_reference"
+                           id="transaction_reference"
+                           placeholder="e.g. M-Pesa transaction code">
+                </div>
+
+            </div>
+
+            <button type="submit"
+                    class="submit-button"
+                    id="submitButton">
+                Record Payment
+            </button>
+
+            <button type="button"
+                    class="cancel-button"
+                    id="cancelButton"
+                    onclick="cancelEdit()">
+                Cancel Editing
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- PAYMENT RECORDS -->
+
+    <div class="card">
+
+        <h2>Payment Records</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Payment ID</th>
+                        <th>Booking ID</th>
+                        <th>Client Name</th>
+                        <th>Service</th>
+                        <th>Amount (KSh)</th>
+                        <th>Method</th>
+                        <th>Status</th>
+                        <th>Reference</th>
+                        <th>Payment Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for payment in payments %}
+
+                    <tr>
+
+                        <td>{{ payment.payment_id }}</td>
+
+                        <td>{{ payment.booking_id }}</td>
+
+                        <td>{{ payment.full_name }}</td>
+
+                        <td>{{ payment.service_type }}</td>
+
+                        <td>
+                            {{ "{:,.2f}".format(payment.amount|float) }}
+                        </td>
+
+                        <td>{{ payment.payment_method or "N/A" }}</td>
+
+                        <td>
+                            <span class="status {{ payment.payment_status }}">
+                                {{ payment.payment_status }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ payment.transaction_reference or "N/A" }}
+                        </td>
+
+                        <td>{{ payment.payment_date }}</td>
+
+                        <td>
+
+                            <div class="action-buttons">
+
+                                <button type="button"
+                                        class="edit-button"
+                                        onclick="editPayment(this)"
+
+                                        data-id="{{ payment.payment_id }}"
+                                        data-booking="{{ payment.booking_id }}"
+                                        data-amount="{{ payment.amount }}"
+                                        data-method="{{ payment.payment_method or '' }}"
+                                        data-status="{{ payment.payment_status }}"
+                                        data-reference="{{ payment.transaction_reference or '' }}">
+
+                                    Edit
+                                </button>
+
+
+                                <form method="POST"
+                                      action="/admin/payments/delete/{{ payment.payment_id }}"
+                                      onsubmit="return confirm('Are you sure you want to delete this payment?');">
+
+                                    <button type="submit"
+                                            class="delete-button">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="10" class="empty-message">
+                            No payment records found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    const paymentForm = document.getElementById("paymentForm");
+
+    function editPayment(button) {
+
+        const paymentId = button.dataset.id;
+
+        paymentForm.action = "/admin/payments/update/" + paymentId;
+
+        document.getElementById("booking_id").value =
+            button.dataset.booking;
+
+        document.getElementById("amount").value =
+            button.dataset.amount;
+
+        document.getElementById("payment_method").value =
+            button.dataset.method;
+
+        document.getElementById("payment_status").value =
+            button.dataset.status;
+
+        document.getElementById("transaction_reference").value =
+            button.dataset.reference;
+
+        document.getElementById("formTitle").textContent =
+            "Edit Payment #" + paymentId;
+
+        document.getElementById("submitButton").textContent =
+            "Update Payment";
+
+        document.getElementById("cancelButton").style.display =
+            "inline-block";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+
+    function cancelEdit() {
+
+        paymentForm.action = "/admin/payments";
+
+        paymentForm.reset();
+
+        document.getElementById("formTitle").textContent =
+            "Record New Payment";
+
+        document.getElementById("submitButton").textContent =
+            "Record Payment";
+
+        document.getElementById("cancelButton").style.display =
+            "none";
+    }
+
+</script>
+
+</body>
+</html>

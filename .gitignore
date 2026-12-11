@@ -1,4 +1,25 @@
+# Python
 .venv/
 __pycache__/
-.idea/
 *.pyc
+
+# PyCharm
+.idea/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Database backups
+*.sql
+
+# Local backups
+main_backup*.py
+main_before*.py
+*backup*.py
+*BACKUP*.py
+main_copy.py
+
+# Logs
+*.log

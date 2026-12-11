@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bookings Management | MANOX SECURITY</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #f3f5f9;
+            color: #263247;
+        }
+
+        .header {
+            background: #071426;
+            color: white;
+            padding: 25px;
+            border-left: 5px solid #c99a32;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0 0 10px;
+        }
+
+        .header p {
+            color: #ddd;
+        }
+
+        .back {
+            display: inline-block;
+            background: #c99a32;
+            color: #071426;
+            padding: 12px 18px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1250px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #071426;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f5f6f9;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #c99a32;
+        }
+
+        select {
+            padding: 9px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 14px;
+            background: #071426;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        button:hover {
+            background: #c99a32;
+            color: #071426;
+        }
+
+        .action-form {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>MANOX SECURITY</h1>
+        <p>Bookings Management Centre</p>
+    </div>
+
+    <a href="/admin/dashboard" class="back">
+        Back to Dashboard
+    </a>
+
+    <div class="table-container">
+
+        <h2>Security Booking Requests</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Client Name</th>
+                    <th>Phone</th>
+                    <th>Service</th>
+                    <th>Location</th>
+                    <th>Requirements</th>
+                    <th>Booking Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td>{{ booking.booking_id }}</td>
+                    <td>{{ booking.full_name }}</td>
+                    <td>{{ booking.phone }}</td>
+                    <td>{{ booking.service_type }}</td>
+                    <td>{{ booking.booking_location }}</td>
+                    <td>{{ booking.requirements or 'Not provided' }}</td>
+                    <td>{{ booking.booking_date }}</td>
+
+                    <td class="status">
+                        {{ booking.status }}
+                    </td>
+
+                    <td>
+                        <form
+                            class="action-form"
+                            action="/admin/bookings/update/{{ booking.booking_id }}"
+                            method="POST"
+                        >
+
+                            <select name="status" required>
+                                <option value="Pending"
+                                    {% if booking.status == 'Pending' %}selected{% endif %}>
+                                    Pending
+                                </option>
+
+                                <option value="Approved"
+                                    {% if booking.status == 'Approved' %}selected{% endif %}>
+                                    Approved
+                                </option>
+
+                                <option value="Rejected"
+                                    {% if booking.status == 'Rejected' %}selected{% endif %}>
+                                    Rejected
+                                </option>
+                            </select>
+
+                            <button type="submit">
+                                Update Status
+                            </button>
+
+                        </form>
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="9">No bookings registered yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</body>
+</html>

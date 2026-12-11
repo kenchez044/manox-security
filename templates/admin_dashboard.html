@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | MANOX SECURITY</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: #071a35;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 25px 15px;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            color: #c99a32;
+            text-align: center;
+            margin-bottom: 8px;
+            font-size: 23px;
+        }
+
+        .sidebar .tagline {
+            text-align: center;
+            font-size: 12px;
+            color: #ddd;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 14px 15px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #c99a32;
+            color: #071a35;
+        }
+
+        .sidebar .logout {
+            margin-top: 35px;
+            background: #9b2525;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            color: #071a35;
+            font-size: 27px;
+        }
+
+        .topbar span {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .welcome {
+            background: #071a35;
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #c99a32;
+        }
+
+        .welcome h2 {
+            color: #c99a32;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            line-height: 1.6;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 9px;
+            border-bottom: 4px solid #c99a32;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .stat-card h3 {
+            color: #777;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card .number {
+            color: #071a35;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .section-title {
+            color: #071a35;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .management-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .management-item {
+            background: white;
+            padding: 25px;
+            border-radius: 9px;
+            text-decoration: none;
+            color: #333;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            border-left: 4px solid #c99a32;
+            transition: 0.3s;
+        }
+
+        .management-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+        }
+
+        .management-item h3 {
+            color: #071a35;
+            margin-bottom: 10px;
+        }
+
+        .management-item p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .management-item .arrow {
+            display: inline-block;
+            margin-top: 15px;
+            color: #b48624;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 45px;
+            padding: 20px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        @media (max-width: 1000px) {
+            .stats,
+            .management-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                margin: 3px;
+            }
+
+            .sidebar .logout {
+                margin-top: 5px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 18px;
+            }
+
+            .stats,
+            .management-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <h2>MANOX SECURITY</h2>
+        <p class="tagline">Your Safety, Our Priority</p>
+
+        <a href="/admin/dashboard">Dashboard Overview</a>
+        <a href="/admin/clients">Clients</a>
+        <a href="/admin/bookings">Bookings</a>
+        <a href="/admin/officers">Security Officers</a>
+        <a href="/admin/departments">Departments</a>
+        <a href="/admin/employees">Employees</a>
+        <a href="/admin/payments">Payments</a>
+
+        <!-- ACTIVITY LOGS -->
+        <a href="/admin/activity-logs">Activity Logs</a>
+
+        <a href="/admin/logout" class="logout">Logout</a>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <div class="topbar">
+            <h1>Admin Dashboard</h1>
+            <span>MANOX GLOBAL SECURITY SERVICES LIMITED</span>
+        </div>
+
+
+        <!-- WELCOME SECTION -->
+        <div class="welcome">
+
+            <h2>Welcome to MANOX SECURITY</h2>
+
+            <p>
+                Manage your security operations, clients, bookings and
+                personnel from one central management dashboard.
+            </p>
+
+        </div>
+
+
+        <!-- DASHBOARD STATISTICS -->
+        <div class="stats">
+
+            <div class="stat-card">
+                <h3>Total Clients</h3>
+                <div class="number">{{ total_clients }}</div>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Bookings</h3>
+                <div class="number">{{ total_bookings }}</div>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending Bookings</h3>
+                <div class="number">{{ pending_bookings }}</div>
+            </div>
+
+        </div>
+
+
+        <!-- MANAGEMENT CENTRE -->
+        <h2 class="section-title">Management Centre</h2>
+
+        <div class="management-grid">
+
+            <a href="/admin/clients" class="management-item">
+                <h3>Client Management</h3>
+                <p>View and manage registered clients and their information.</p>
+                <span class="arrow">Manage Clients →</span>
+            </a>
+
+
+            <a href="/admin/bookings" class="management-item">
+                <h3>Booking Management</h3>
+                <p>View client requests and manage booking statuses.</p>
+                <span class="arrow">Manage Bookings →</span>
+            </a>
+
+
+            <a href="/admin/officers" class="management-item">
+                <h3>Security Officers</h3>
+                <p>Register, update and manage security officers.</p>
+                <span class="arrow">Manage Officers →</span>
+            </a>
+
+
+            <a href="/admin/departments" class="management-item">
+                <h3>Department Management</h3>
+                <p>Register, update and manage company departments.</p>
+                <span class="arrow">Manage Departments →</span>
+            </a>
+
+
+            <a href="/admin/employees" class="management-item">
+                <h3>Employee Management</h3>
+                <p>Register employees, assign departments and manage employment details.</p>
+                <span class="arrow">Manage Employees →</span>
+            </a>
+
+
+            <a href="/admin/payments" class="management-item">
+                <h3>Payment Management</h3>
+                <p>Register, view, update and manage company payments and financial transactions.</p>
+                <span class="arrow">Manage Payments →</span>
+            </a>
+
+
+            <!-- ADMINISTRATION -->
+            <a href="/admin/administration" class="management-item">
+                <h3>Administration</h3>
+                <p>Manage administrator accounts, profiles, passwords and system settings.</p>
+                <span class="arrow">Open Administration →</span>
+            </a>
+
+
+            <!-- REPORTS -->
+            <a href="/admin/reports" class="management-item">
+                <h3>Reports & Statistics</h3>
+                <p>View company statistics, booking summaries and financial reports.</p>
+                <span class="arrow">View Reports →</span>
+            </a>
+
+
+            <!-- ACTIVITY LOGS -->
+            <a href="/admin/activity-logs" class="management-item">
+                <h3>Admin Activity Logs</h3>
+                <p>Monitor administrator logins, logouts and failed login attempts.</p>
+                <span class="arrow">View Activity Logs →</span>
+            </a>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <div class="footer">
+            &copy; 2026 MANOX GLOBAL SECURITY SERVICES LIMITED.
+            All Rights Reserved.
+        </div>
+
+    </div>
+
+</body>
+</html>

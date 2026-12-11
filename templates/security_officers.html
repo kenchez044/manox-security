@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Security Officers | MANOX SECURITY</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f5f9;
+            color: #263247;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .header {
+            background: #071426;
+            color: white;
+            padding: 25px;
+            border-left: 5px solid #c99a32;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #ddd;
+            font-size: 14px;
+        }
+
+        .back-button {
+            display: inline-block;
+            background: #c99a32;
+            color: #071426;
+            padding: 11px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .panel h2 {
+            color: #071426;
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #c99a32;
+        }
+
+        .submit-button {
+            margin-top: 20px;
+            background: #071426;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .submit-button:hover {
+            background: #c99a32;
+            color: #071426;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+        }
+
+        .success {
+            background: #d9f5e3;
+            color: #176b36;
+        }
+
+        .error {
+            background: #ffe0e0;
+            color: #a40000;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+
+        th {
+            background: #071426;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f8f9fb;
+        }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .available {
+            background: #d9f5e3;
+            color: #176b36;
+        }
+
+        .assigned {
+            background: #fff0cc;
+            color: #805500;
+        }
+
+        .unavailable {
+            background: #ffe0e0;
+            color: #a40000;
+        }
+
+        .action-button {
+            padding: 8px 11px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            margin: 2px;
+        }
+
+        .edit-button {
+            background: #c99a32;
+            color: #071426;
+        }
+
+        .delete-button {
+            background: #b42318;
+            color: white;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 15px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="/admin/dashboard" class="back-button">
+        ← Back to Dashboard
+    </a>
+
+    <section class="header">
+        <h1>MANOX SECURITY</h1>
+        <p>Security Officers Management Centre</p>
+    </section>
+
+
+    <section class="panel">
+
+        <h2>Register New Security Officer</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form action="/admin/officers" method="POST">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Officer Full Name *</label>
+                    <input type="text" name="full_name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" name="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label>National ID</label>
+                    <input type="text" name="national_id">
+                </div>
+
+                <div class="form-group">
+                    <label>Gender *</label>
+                    <select name="gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-button">
+                Register Officer
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <section class="panel">
+
+        <h2>Registered Security Officers</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Full Name</th>
+                        <th>Phone</th>
+                        <th>National ID</th>
+                        <th>Gender</th>
+                        <th>Status</th>
+                        <th>Date Registered</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for officer in officers %}
+
+                    <tr>
+                        <td>{{ officer.officer_id }}</td>
+                        <td>{{ officer.full_name }}</td>
+                        <td>{{ officer.phone }}</td>
+                        <td>{{ officer.national_id or 'N/A' }}</td>
+                        <td>{{ officer.gender }}</td>
+
+                        <td>
+                            <span class="status {{ officer.assigned_status|lower }}">
+                                {{ officer.assigned_status }}
+                            </span>
+                        </td>
+
+                        <td>{{ officer.date_registered }}</td>
+
+                        <td>
+
+                            <button
+                                type="button"
+                                class="action-button edit-button"
+                                onclick="editOfficer(
+                                    '{{ officer.officer_id }}',
+                                    '{{ officer.full_name|e }}',
+                                    '{{ officer.phone|e }}',
+                                    '{{ officer.national_id|e }}',
+                                    '{{ officer.gender }}',
+                                    '{{ officer.assigned_status }}'
+                                )">
+                                Edit
+                            </button>
+
+                            <form
+                                action="/admin/officers/delete/{{ officer.officer_id }}"
+                                method="POST"
+                                style="display:inline;"
+                                onsubmit="return confirm('Are you sure you want to delete this officer?');">
+
+                                <button type="submit"
+                                        class="action-button delete-button">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="8" class="empty">
+                            No security officers registered yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <section class="panel" id="edit-panel" style="display:none;">
+
+        <h2>Edit Security Officer</h2>
+
+        <form id="edit-form" method="POST">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="full_name" id="edit-name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone" id="edit-phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label>National ID</label>
+                    <input type="text" name="national_id" id="edit-id">
+                </div>
+
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select name="gender" id="edit-gender" required>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Availability Status</label>
+                    <select name="assigned_status" id="edit-status" required>
+                        <option value="Available">Available</option>
+                        <option value="Assigned">Assigned</option>
+                        <option value="Unavailable">Unavailable</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-button">
+                Save Changes
+            </button>
+
+            <button type="button"
+                    class="submit-button"
+                    onclick="document.getElementById('edit-panel').style.display='none';">
+                Cancel
+            </button>
+
+        </form>
+
+    </section>
+
+</div>
+
+
+<script>
+
+    function editOfficer(id, name, phone, nationalId, gender, status) {
+
+        document.getElementById("edit-panel").style.display = "block";
+
+        document.getElementById("edit-form").action =
+            "/admin/officers/update/" + id;
+
+        document.getElementById("edit-name").value = name;
+        document.getElementById("edit-phone").value = phone;
+        document.getElementById("edit-id").value = nationalId;
+        document.getElementById("edit-gender").value = gender;
+        document.getElementById("edit-status").value = status;
+
+        document.getElementById("edit-panel").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+
+</script>
+
+</body>
+</html>

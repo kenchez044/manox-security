@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Client Management | MANOX SECURITY</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #f3f5f9;
+            color: #263247;
+        }
+
+        .header {
+            background: #071426;
+            color: white;
+            padding: 25px;
+            border-left: 5px solid #c99a32;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0 0 10px;
+        }
+
+        .header p {
+            color: #ddd;
+        }
+
+        .back {
+            display: inline-block;
+            background: #c99a32;
+            color: #071426;
+            padding: 12px 18px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #071426;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f5f6f9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>MANOX SECURITY</h1>
+        <p>Client Management Centre</p>
+    </div>
+
+    <a href="/admin/dashboard" class="back">
+        Back to Dashboard
+    </a>
+
+    <div class="table-container">
+
+        <h2>Registered Clients</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Client ID</th>
+                    <th>Full Name</th>
+                    <th>Phone Number</th>
+                    <th>Location</th>
+                    <th>Registration Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for client in clients %}
+                <tr>
+                    <td>{{ client.client_id }}</td>
+                    <td>{{ client.full_name }}</td>
+                    <td>{{ client.phone }}</td>
+                    <td>{{ client.location or 'Not provided' }}</td>
+                    <td>{{ client.created_at }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5">No clients registered yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</body>
+</html>

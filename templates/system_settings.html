@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>System Settings | MANOX SECURITY</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        header {
+            background: #071a35;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 4px solid #c99a32;
+        }
+
+        header h1 {
+            color: #c99a32;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 13px;
+            color: #ddd;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .top-section h2 {
+            color: #071a35;
+        }
+
+        .back-button {
+            background: #071a35;
+            color: white;
+            padding: 11px 18px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .settings-card {
+            background: white;
+            padding: 30px;
+            border-radius: 9px;
+            border-left: 5px solid #c99a32;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .settings-card h3 {
+            color: #071a35;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #071a35;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        .save-button {
+            background: #071a35;
+            color: white;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .save-button:hover {
+            background: #c99a32;
+            color: #071a35;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+
+            .settings-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>MANOX SECURITY</h1>
+    <p>Your Safety, Our Priority</p>
+</header>
+
+<div class="container">
+
+    <div class="top-section">
+        <h2>System Settings</h2>
+
+        <a href="/admin/administration" class="back-button">
+            ← Back
+        </a>
+    </div>
+
+    <div class="settings-card">
+
+        <h3>Company Information</h3>
+
+        <p class="description">
+            View and update the official MANOX SECURITY company
+            information used throughout the management system.
+        </p>
+
+        <form method="POST" action="/admin/system-settings">
+
+            <div class="form-group">
+                <label>Company Name</label>
+                <input type="text" name="company_name"
+                       value="{{ settings.get('company_name', '') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Brand Name</label>
+                <input type="text" name="brand_name"
+                       value="{{ settings.get('brand_name', '') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Company Tagline</label>
+                <input type="text" name="tagline"
+                       value="{{ settings.get('tagline', '') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Primary Phone Number</label>
+                <input type="text" name="primary_phone"
+                       value="{{ settings.get('primary_phone', '') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Secondary Phone Number</label>
+                <input type="text" name="secondary_phone"
+                       value="{{ settings.get('secondary_phone', '') }}">
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email"
+                       value="{{ settings.get('email', '') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Physical Address</label>
+                <textarea name="physical_address">{{ settings.get('physical_address', '') }}</textarea>
+            </div>
+
+            <button type="submit" class="save-button">
+                Save Company Settings
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<div class="footer">
+    &copy; 2026 MANOX GLOBAL SECURITY SERVICES LIMITED.
+    All Rights Reserved.
+</div>
+
+</body>
+</html>

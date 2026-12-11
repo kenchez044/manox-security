@@ -5,556 +5,763 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>MANOX SECURITY | Your Safety, Our Priority</title>
+    <meta name="description" content="MANOX GLOBAL SECURITY SERVICES LIMITED provides professional security solutions for businesses, institutions, events and individuals.">
+    <meta name="theme-color" content="#07182d">
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        /* RADAR ANIMATION */
+        .radar-container {
+            position: absolute;
+            right: 8%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 350px;
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.75;
+        }
+
+        .radar {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(214,173,85,0.65);
+            background: radial-gradient(circle,
+                transparent 20%, rgba(214,173,85,0.06) 21%,
+                transparent 22%, transparent 40%,
+                rgba(214,173,85,0.15) 41%, transparent 42%,
+                transparent 60%, rgba(214,173,85,0.2) 61%,
+                transparent 62%, transparent 80%,
+                rgba(214,173,85,0.3) 81%, transparent 82%);
+            box-shadow: 0 0 35px rgba(214,173,85,0.12);
+        }
+
+        .radar::before,
+        .radar::after {
+            content: "";
+            position: absolute;
+            background: rgba(214,173,85,0.25);
+        }
+
+        .radar::before {
+            width: 1px;
+            height: 100%;
+            left: 50%;
+            top: 0;
+        }
+
+        .radar::after {
+            width: 100%;
+            height: 1px;
+            top: 50%;
+            left: 0;
+        }
+
+        .radar-sweep {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            top: 0;
+            left: 50%;
+            transform-origin: bottom left;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg,
+                rgba(214,173,85,0.03) 20deg,
+                rgba(214,173,85,0.28) 55deg,
+                rgba(214,173,85,0.02) 70deg,
+                transparent 75deg
+            );
+            animation: radarRotate 5s linear infinite;
+        }
+
+        .radar-blip {
+            position: absolute;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #e6bd65;
+            box-shadow: 0 0 12px #e6bd65;
+            animation: radarPulse 2s infinite;
+        }
+
+        .blip-one { top: 28%; left: 65%; }
+        .blip-two { top: 60%; left: 30%; animation-delay: 0.7s; }
+        .blip-three { top: 72%; left: 72%; animation-delay: 1.3s; }
+
+        @keyframes radarRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes radarPulse {
+            0%, 100% { opacity: 0.35; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        .hero-content,
+        .hero-bottom {
+            position: relative;
+            z-index: 2;
+        }
+
+        @media (max-width: 900px) {
+            .radar-container {
+                right: 2%;
+                width: 230px;
+                height: 230px;
+                opacity: 0.35;
+            }
+
+            .radar {
+                width: 210px;
+                height: 210px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .radar-container {
+                right: -35px;
+                top: 58%;
+                opacity: 0.22;
+            }
+        }
+
+        /* WHATSAPP AND SMS CONTACT POPUP */
+        .contact-popup-container {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            z-index: 9999;
+        }
+
+        .contact-popup {
+            display: none;
+            position: absolute;
+            bottom: 75px;
+            right: 0;
+            width: 290px;
+            padding: 22px;
+            background: #07182d;
+            color: white;
+            border: 1px solid #d6ad55;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+        }
+
+        .contact-popup.popup-open {
+            display: block;
+            animation: popupAppear 0.25s ease;
+        }
+
+        @keyframes popupAppear {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .contact-popup h3 {
+            color: #e6bd65;
+            margin: 0 0 8px;
+        }
+
+        .contact-popup p {
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .contact-popup h4 {
+            color: #e6bd65;
+            margin: 16px 0 8px;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .contact-popup a {
+            display: block;
+            padding: 10px;
+            margin-top: 7px;
+            border: 1px solid rgba(214,173,85,0.35);
+            border-radius: 6px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .contact-popup a:hover {
+            background: #d6ad55;
+            color: #07182d;
+        }
+
+        .contact-toggle-button {
+            cursor: pointer;
+            border: none;
+            border-radius: 30px;
+            padding: 15px 24px;
+            background: #d6ad55;
+            color: #07182d;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .contact-toggle-button:hover {
+            background: #edc875;
+        }
+
+        @media (max-width: 400px) {
+            .contact-popup-container {
+                right: 15px;
+                bottom: 15px;
+            }
+
+            .contact-popup {
+                width: min(290px, calc(100vw - 40px));
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- SPLASH SCREEN -->
-<div id="splash-screen">
-    <div class="splash-content">
-        <div class="splash-shield">M</div>
-        <h1>MANOX</h1>
-        <h3>GLOBAL SECURITY SERVICES</h3>
-        <p>Your Safety, Our Priority</p>
-        <div class="loader"></div>
+    <!-- LOADING SCREEN -->
+    <div class="loader" id="loader">
+        <img src="{{ url_for('static', filename='images/manox-logo.jpeg') }}" alt="MANOX Security">
+        <h2>MANOX <span>SECURITY</span></h2>
+        <p>YOUR SAFETY, OUR PRIORITY</p>
+        <div class="loader-line"></div>
     </div>
-</div>
 
+    <!-- NAVIGATION -->
+    <header class="header">
+        <nav class="navbar">
 
-<!-- NAVIGATION -->
-<header>
-    <nav class="navbar">
+            <a href="#home" class="brand">
+                <img src="{{ url_for('static', filename='images/manox-logo.jpeg') }}" alt="MANOX Logo">
+                <span>MANOX <strong>SECURITY</strong></span>
+            </a>
 
-        <a href="#home" class="brand">
-            MANOX <span>SECURITY</span>
-        </a>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">
+                ☰
+            </button>
 
-        <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">
-            ☰
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Our Services</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#booking" class="nav-button">Request Security</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+
+            <div class="hero-overlay"></div>
+
+            <!-- ROTATING RADAR -->
+            <div class="radar-container" aria-hidden="true">
+                <div class="radar">
+                    <div class="radar-sweep"></div>
+                    <div class="radar-blip blip-one"></div>
+                    <div class="radar-blip blip-two"></div>
+                    <div class="radar-blip blip-three"></div>
+                </div>
+            </div>
+
+            <div class="hero-content">
+                <span class="eyebrow">MANOX GLOBAL SECURITY SERVICES LIMITED</span>
+
+                <h1>
+                    Protecting What<br>
+                    <span>Matters Most.</span>
+                </h1>
+
+                <p>
+                    Professional security solutions built around vigilance,
+                    reliability and your peace of mind.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#services" class="button button-gold">Explore Our Services</a>
+                    <a href="#booking" class="button button-outline">Request Security</a>
+                </div>
+            </div>
+
+            <div class="hero-bottom">
+                <span>YOUR SAFETY, OUR PRIORITY</span>
+                <span>PROFESSIONALISM · VIGILANCE · RELIABILITY</span>
+            </div>
+
+        </section>
+
+        <!-- INTRODUCTION -->
+        <section class="introduction section" id="about">
+
+            <div class="intro-image">
+                <img src="{{ url_for('static', filename='images/manox-logo.jpeg') }}" alt="MANOX Security Logo">
+                <div class="image-accent"></div>
+            </div>
+
+            <div class="intro-content">
+                <span class="section-label">WHO WE ARE</span>
+
+                <h2>Security Built Around <span>Confidence.</span></h2>
+
+                <p>
+                    MANOX GLOBAL SECURITY SERVICES LIMITED is committed to
+                    providing security solutions designed to protect people,
+                    property, businesses and institutions.
+                </p>
+
+                <p>
+                    We believe effective security begins with professionalism,
+                    vigilance and understanding the unique requirements of
+                    every client.
+                </p>
+
+                <a href="#contact" class="text-link">Speak to Our Team →</a>
+            </div>
+
+        </section>
+
+        <!-- SERVICES -->
+        <section class="services section" id="services">
+
+            <div class="section-heading">
+                <span class="section-label">WHAT WE DO</span>
+                <h2>Our Security Services</h2>
+                <p>Explore our security solutions and discover the service that meets your needs.</p>
+            </div>
+
+            <div class="service-grid">
+
+                <article class="service-card">
+                    <span class="service-number">01</span>
+                    <div class="service-icon">🛡</div>
+                    <h3>Guarding Services</h3>
+                    <p>Professional guarding solutions for premises, businesses and institutions.</p>
+                    <details>
+                        <summary>View Description & Price</summary>
+                        <p>Security personnel for residential premises, commercial properties, institutions and other facilities.</p>
+                        <strong>KSh 13,000 per guard / month</strong>
+                    </details>
+                </article>
+
+                <article class="service-card">
+                    <span class="service-number">02</span>
+                    <div class="service-icon">♜</div>
+                    <h3>Event Security</h3>
+                    <p>Security arrangements for events and organised gatherings.</p>
+                    <details>
+                        <summary>View Description & Price</summary>
+                        <p>Security support for event safety, access management and crowd control.</p>
+                        <strong>KSh 2,000 per officer / day</strong>
+                    </details>
+                </article>
+
+                <article class="service-card">
+                    <span class="service-number">03</span>
+                    <div class="service-icon">◆</div>
+                    <h3>VIP Protection</h3>
+                    <p>Personal security arrangements tailored to individual requirements.</p>
+                    <details>
+                        <summary>View Description & Price</summary>
+                        <p>Personal protection arrangements planned according to the client's security needs.</p>
+                        <strong>KSh 3,000 per officer / day</strong>
+                    </details>
+                </article>
+
+                <article class="service-card">
+                    <span class="service-number">04</span>
+                    <div class="service-icon">🚘</div>
+                    <h3>Escort Services</h3>
+                    <p>Security escort arrangements for clients and assignments.</p>
+                    <details>
+                        <summary>View Description & Price</summary>
+                        <p>Escort services planned around assignment requirements and client needs.</p>
+                        <strong>KSh 3,000 per officer / day</strong>
+                    </details>
+                </article>
+
+                <article class="service-card">
+                    <span class="service-number">05</span>
+                    <div class="service-icon">⌂</div>
+                    <h3>Temporary Works</h3>
+                    <p>Short-term security arrangements for temporary assignments.</p>
+                    <details>
+                        <summary>View Description & Price</summary>
+                        <p>Temporary guarding solutions for projects, construction sites and other short-term requirements.</p>
+                        <strong>KSh 1,000 per guard / day</strong>
+                    </details>
+                </article>
+
+            </div>
+
+            <p class="price-disclaimer">
+                Prices are indicative. Final quotations depend on assignment duration,
+                location and client requirements.
+            </p>
+
+        </section>
+
+        <!-- WHY MANOX -->
+        <section class="commitment section">
+
+            <div class="section-heading">
+                <span class="section-label">THE MANOX COMMITMENT</span>
+                <h2>What We Stand For</h2>
+            </div>
+
+            <div class="commitment-grid">
+
+                <div>
+                    <span>01</span>
+                    <h3>Professionalism</h3>
+                    <p>Responsible conduct and professional service delivery.</p>
+                </div>
+
+                <div>
+                    <span>02</span>
+                    <h3>Vigilance</h3>
+                    <p>Alertness and attention to security requirements.</p>
+                </div>
+
+                <div>
+                    <span>03</span>
+                    <h3>Reliability</h3>
+                    <p>Security solutions guided by client expectations.</p>
+                </div>
+
+                <div>
+                    <span>04</span>
+                    <h3>Responsibility</h3>
+                    <p>A commitment to understanding the needs of every assignment.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- GALLERY -->
+        <section class="gallery section" id="gallery">
+
+            <div class="section-heading">
+                <span class="section-label">A CLOSER LOOK</span>
+                <h2>Our Security Gallery</h2>
+                <p>Meet the team and explore moments from MANOX security activities.</p>
+            </div>
+
+            <div class="gallery-grid">
+
+                <figure class="gallery-item">
+                    <img
+                        src="{{ url_for('static', filename='images/manox-security-team.jpeg') }}"
+                        alt="MANOX security personnel sitting together"
+                        onclick="openGallery(this.src)"
+                    >
+                    <figcaption>
+                        <h3>Team Engagement</h3>
+                        <p>Security personnel in discussion.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="gallery-item">
+                    <img
+                        src="{{ url_for('static', filename='images/manox-security-vehicle.jpeg') }}"
+                        alt="MANOX security personnel and vehicle"
+                        onclick="openGallery(this.src)"
+                    >
+                    <figcaption>
+                        <h3>Security Operations</h3>
+                        <p>Security personnel and vehicle.</p>
+                    </figcaption>
+                </figure>
+
+            </div>
+
+        </section>
+
+        <!-- BOOKING -->
+        <section class="booking section" id="booking">
+
+            <div class="booking-heading">
+                <span class="section-label">LET'S WORK TOGETHER</span>
+                <h2>Request Security Services</h2>
+                <p>Provide your requirements and send your enquiry directly to our team.</p>
+            </div>
+
+            <!-- CONNECTED TO FLASK BACKEND -->
+            <form id="booking-form" action="/book" method="POST">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="client-name">Full Name</label>
+                        <input
+                            id="client-name"
+                            name="name"
+                            type="text"
+                            placeholder="Enter your full name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="client-phone">Phone Number</label>
+                        <input
+                            id="client-phone"
+                            name="phone"
+                            type="tel"
+                            placeholder="Enter your phone number"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="service">Service Required</label>
+                        <select id="service" name="service" required>
+                            <option value="">Choose a service</option>
+                            <option>Guarding Services</option>
+                            <option>Event Security</option>
+                            <option>VIP Protection</option>
+                            <option>Escort Services</option>
+                            <option>Temporary Works</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Assignment Location</label>
+                        <input
+                            id="location"
+                            name="location"
+                            type="text"
+                            placeholder="Enter location"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="destination">Choose WhatsApp Contact</label>
+                        <select id="destination" name="destination" required>
+                            <option value="254743120434">0743120434 — Primary Contact</option>
+                            <option value="254796024682">0796024682 — Alternative Contact</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="message">Additional Requirements</label>
+                        <textarea
+                            id="message"
+                            name="requirements"
+                            rows="5"
+                            placeholder="Tell us more about your security requirements"
+                        ></textarea>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="button button-gold submit-button">
+                    Submit Enquiry Through WhatsApp →
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- CONTACT -->
+        <section class="contact section" id="contact">
+
+            <div class="section-heading">
+                <span class="section-label">GET IN TOUCH</span>
+                <h2>Let's Talk Security</h2>
+                <p>Our contact channels are available for enquiries and service requests.</p>
+            </div>
+
+            <div class="contact-grid">
+
+                <div class="contact-card">
+                    <span>PHONE</span>
+                    <h3>Call Our Team</h3>
+                    <a href="tel:0743120434">0743120434</a>
+                    <a href="tel:0796024682">0796024682</a>
+                </div>
+
+                <div class="contact-card">
+                    <span>EMAIL</span>
+                    <h3>Email Us</h3>
+                    <a href="mailto:manoxprime@gmail.com">manoxprime@gmail.com</a>
+                </div>
+
+                <div class="contact-card">
+                    <span>WHATSAPP & SMS</span>
+                    <h3>Message Our Team</h3>
+
+                    <a href="https://wa.me/254743120434?text=Hello%20MANOX%20SECURITY.%20I%20would%20like%20to%20enquire%20about%20your%20security%20services.%20Kindly%20assist%20me%20with%20more%20information%20and%20a%20quotation.%20Thank%20you."
+                       target="_blank" rel="noopener">
+                        WhatsApp: 0743120434
+                    </a>
+
+                    <a href="https://wa.me/254796024682?text=Hello%20MANOX%20SECURITY.%20I%20would%20like%20to%20enquire%20about%20your%20security%20services.%20Kindly%20assist%20me%20with%20more%20information%20and%20a%20quotation.%20Thank%20you."
+                       target="_blank" rel="noopener">
+                        WhatsApp: 0796024682
+                    </a>
+
+                    <a href="sms:0743120434">
+                        Send SMS: 0743120434
+                    </a>
+
+                    <a href="sms:0796024682">
+                        Send SMS: 0796024682
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <img src="{{ url_for('static', filename='images/manox-logo.jpeg') }}" alt="MANOX Security Logo">
+
+        <h2>MANOX <span>SECURITY</span></h2>
+        <p>MANOX GLOBAL SECURITY SERVICES LIMITED</p>
+        <p class="footer-tagline">YOUR SAFETY, OUR PRIORITY</p>
+
+        <div class="footer-line"></div>
+
+        <p class="copyright">
+            &copy; <span id="year"></span> MANOX GLOBAL SECURITY SERVICES LIMITED.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+    <!-- WHATSAPP AND SMS CONTACT POPUP -->
+    <div class="contact-popup-container">
+
+        <div class="contact-popup" id="contact-popup">
+
+            <h3>Contact MANOX SECURITY</h3>
+            <p>Choose how you would like to reach our team.</p>
+
+            <h4>WHATSAPP</h4>
+
+            <a href="https://wa.me/254743120434?text=Hello%20MANOX%20SECURITY.%20I%20would%20like%20to%20enquire%20about%20your%20security%20services.%20Kindly%20assist%20me%20with%20more%20information%20and%20a%20quotation.%20Thank%20you."
+               target="_blank" rel="noopener">
+                WhatsApp: 0743120434
+            </a>
+
+            <a href="https://wa.me/254796024682?text=Hello%20MANOX%20SECURITY.%20I%20would%20like%20to%20enquire%20about%20your%20security%20services.%20Kindly%20assist%20me%20with%20more%20information%20and%20a%20quotation.%20Thank%20you."
+               target="_blank" rel="noopener">
+                WhatsApp: 0796024682
+            </a>
+
+            <h4>SMS</h4>
+
+            <a href="sms:0743120434">
+                Send SMS: 0743120434
+            </a>
+
+            <a href="sms:0796024682">
+                Send SMS: 0796024682
+            </a>
+
+        </div>
+
+        <button
+            class="contact-toggle-button"
+            id="contact-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="contact-popup"
+        >
+            Contact Us
         </button>
 
-        <div class="nav-links" id="nav-links">
-            <a href="#home">Home</a>
-            <a href="#services">Services</a>
-            <a href="#about">About Us</a>
-            <a href="#booking">Book Security</a>
-            <a href="#contact">Contact</a>
-
-            <a href="#booking" class="nav-cta">REQUEST SECURITY</a>
-        </div>
-
-    </nav>
-</header>
-
-
-<!-- HERO SECTION -->
-<section class="hero" id="home">
-
-    <div class="hero-content">
-
-        <p class="welcome">MANOX GLOBAL SECURITY SERVICES LIMITED</p>
-
-        <h1>
-            PROTECTING WHAT
-            <span>MATTERS.</span>
-        </h1>
-
-        <p class="hero-description">
-            Professional security solutions for homes, businesses,
-            institutions and events. We are committed to protecting
-            people, property and valuable assets.
-        </p>
-
-        <div class="hero-buttons">
-            <a href="#booking" class="btn gold-btn">REQUEST SECURITY</a>
-            <a href="#services" class="btn outline-btn">EXPLORE SERVICES</a>
-        </div>
-
     </div>
 
-
-    <div class="security-animation">
-
-        <div class="radar">
-            <div class="radar-circle"></div>
-            <div class="radar-circle"></div>
-            <div class="radar-circle"></div>
-            <div class="radar-sweep"></div>
-            <div class="radar-dot"></div>
-        </div>
-
-        <p>SECURITY MONITORING</p>
-        <span>PROTECTION ACTIVE</span>
-
+    <!-- IMAGE VIEWER -->
+    <div class="gallery-viewer" id="gallery-viewer" onclick="closeGallery()">
+        <button type="button" aria-label="Close image">&times;</button>
+        <img id="gallery-large-image" src="" alt="MANOX Security Gallery">
     </div>
 
-</section>
-
-
-<!-- SERVICES SECTION -->
-<section class="section" id="services">
-
-    <div class="section-heading">
-
-        <p>WHAT WE DO</p>
-
-        <h2>OUR SECURITY SERVICES</h2>
-
-        <div class="gold-line"></div>
-
-        <p class="section-instruction">
-            Select a service below to view its description and pricing.
-        </p>
-
-    </div>
-
-
-    <div class="services-container">
-
-        <details class="service-card">
-
-            <summary>
-                <span class="service-number">01</span>
-                <h3>Guarding Services</h3>
-                <p>Click to view description and price <span class="arrow">+</span></p>
-            </summary>
-
-            <div class="service-details">
-                <p>
-                    Professional security guards for residential properties,
-                    businesses, schools, institutions and other premises.
-                </p>
-
-                <h4>KSh 13,000 per guard/month</h4>
-
-                <a href="#booking" class="service-book">REQUEST THIS SERVICE</a>
-            </div>
-
-        </details>
-
-
-        <details class="service-card">
-
-            <summary>
-                <span class="service-number">02</span>
-                <h3>Event Security</h3>
-                <p>Click to view description and price <span class="arrow">+</span></p>
-            </summary>
-
-            <div class="service-details">
-                <p>
-                    Security personnel for meetings, concerts, private
-                    functions, public gatherings and corporate events.
-                </p>
-
-                <h4>KSh 2,000 per officer/day</h4>
-
-                <a href="#booking" class="service-book">REQUEST THIS SERVICE</a>
-            </div>
-
-        </details>
-
-
-        <details class="service-card">
-
-            <summary>
-                <span class="service-number">03</span>
-                <h3>VIP Protection</h3>
-                <p>Click to view description and price <span class="arrow">+</span></p>
-            </summary>
-
-            <div class="service-details">
-                <p>
-                    Personal security arrangements and professional
-                    protection services for VIP clients.
-                </p>
-
-                <h4>KSh 3,000 per officer/day</h4>
-
-                <a href="#booking" class="service-book">REQUEST THIS SERVICE</a>
-            </div>
-
-        </details>
-
-
-        <details class="service-card">
-
-            <summary>
-                <span class="service-number">04</span>
-                <h3>Escort Services</h3>
-                <p>Click to view description and price <span class="arrow">+</span></p>
-            </summary>
-
-            <div class="service-details">
-                <p>
-                    Security escort arrangements for individuals,
-                    organisations and authorised movements.
-                </p>
-
-                <h4>KSh 3,000 per officer/day</h4>
-
-                <a href="#booking" class="service-book">REQUEST THIS SERVICE</a>
-            </div>
-
-        </details>
-
-
-        <details class="service-card">
-
-            <summary>
-                <span class="service-number">05</span>
-                <h3>Temporary Works</h3>
-                <p>Click to view description and price <span class="arrow">+</span></p>
-            </summary>
-
-            <div class="service-details">
-                <p>
-                    Temporary security staffing for short-term projects,
-                    assignments and special operational requirements.
-                </p>
-
-                <h4>KSh 1,000 per guard/day</h4>
-
-                <a href="#booking" class="service-book">REQUEST THIS SERVICE</a>
-            </div>
-
-        </details>
-
-    </div>
-
-
-    <p class="price-note">
-        Prices are indicative. Final quotations depend on the assignment
-        and client's requirements.
-    </p>
-
-</section>
-
-
-<!-- WHY CHOOSE MANOX -->
-<section class="why-section">
-
-    <div class="section-heading">
-
-        <p>THE MANOX DIFFERENCE</p>
-
-        <h2>WHY CHOOSE MANOX?</h2>
-
-        <div class="gold-line"></div>
-
-        <p>
-            Our approach is built around responsibility,
-            professionalism and the protection of people and property.
-        </p>
-
-    </div>
-
-
-    <div class="why-container">
-
-        <div class="why-card">
-            <div class="why-icon">01</div>
-            <h3>Professionalism</h3>
-            <p>
-                We value professional conduct and responsible
-                security service delivery.
-            </p>
-        </div>
-
-
-        <div class="why-card">
-            <div class="why-icon">02</div>
-            <h3>Vigilance</h3>
-            <p>
-                We emphasise alertness and attention to
-                security requirements.
-            </p>
-        </div>
-
-
-        <div class="why-card">
-            <div class="why-icon">03</div>
-            <h3>Reliability</h3>
-            <p>
-                We aim to provide dependable security
-                arrangements for our clients.
-            </p>
-        </div>
-
-
-        <div class="why-card">
-            <div class="why-icon">04</div>
-            <h3>Client Focus</h3>
-            <p>
-                We consider each client's security needs
-                when planning service arrangements.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ABOUT SECTION -->
-<section class="about-section" id="about">
-
-    <div class="about-content">
-
-        <p class="gold-text">ABOUT OUR COMPANY</p>
-
-        <h2>
-            YOUR SAFETY,
-            <span>OUR PRIORITY.</span>
-        </h2>
-
-        <p>
-            MANOX GLOBAL SECURITY SERVICES LIMITED is committed to
-            providing professional security solutions to individuals,
-            businesses, institutions and organisations.
-        </p>
-
-        <p>
-            Our focus is on professionalism, vigilance, reliability
-            and the protection of people and property.
-        </p>
-
-        <a href="#contact" class="btn gold-btn">CONTACT US</a>
-
-    </div>
-
-
-    <div class="about-box">
-
-        <div class="big-m">M</div>
-
-        <h3>MANOX SECURITY</h3>
-
-        <p>PROFESSIONALISM • VIGILANCE • PROTECTION</p>
-
-    </div>
-
-</section>
-
-
-<!-- BOOKING SECTION -->
-<section class="booking-section" id="booking">
-
-    <div class="section-heading">
-
-        <p>GET STARTED</p>
-
-        <h2>REQUEST SECURITY SERVICES</h2>
-
-        <div class="gold-line"></div>
-
-        <p>
-            Tell us what you need. Our team will receive your request.
-        </p>
-
-    </div>
-
-
-    <form id="booking-form">
-
-        <input
-            type="text"
-            id="client-name"
-            placeholder="Your Full Name"
-            required
-        >
-
-        <input
-            type="tel"
-            id="client-phone"
-            placeholder="Your Phone Number"
-            required
-        >
-
-        <select id="service-type" required>
-
-            <option value="">Select Security Service</option>
-
-            <option>Guarding Services</option>
-            <option>Event Security</option>
-            <option>VIP Protection</option>
-            <option>Escort Services</option>
-            <option>Temporary Works</option>
-            <option>Other Security Services</option>
-
-        </select>
-
-
-        <input
-            type="text"
-            id="client-location"
-            placeholder="Location of Assignment"
-            required
-        >
-
-
-        <textarea
-            id="client-message"
-            placeholder="Describe your security requirements"
-        ></textarea>
-
-
-        <button type="submit" class="btn gold-btn">
-            SUBMIT BOOKING REQUEST
-        </button>
-
-    </form>
-
-</section>
-
-
-<!-- CONTACT SECTION -->
-<section class="contact-section" id="contact">
-
-    <div class="section-heading">
-
-        <p>GET IN TOUCH</p>
-
-        <h2>CONTACT MANOX SECURITY</h2>
-
-        <div class="gold-line"></div>
-
-    </div>
-
-
-    <div class="contact-container">
-
-        <div class="contact-card">
-            <h3>CALL US</h3>
-            <p>0743 120 434</p>
-            <p>0796 024 682</p>
-        </div>
-
-
-        <div class="contact-card">
-            <h3>EMAIL US</h3>
-            <p>manoxprime@gmail.com</p>
-        </div>
-
-
-        <div class="contact-card">
-            <h3>OUR COMMITMENT</h3>
-            <p>Your Safety, Our Priority.</p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- FLOATING WHATSAPP BUTTON -->
-<a
-    href="https://wa.me/254743120434"
-    class="floating-whatsapp"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Chat with MANOX on WhatsApp"
->
-    WhatsApp
-</a>
-
-
-<!-- FOOTER -->
-<footer>
-
-    <h2>MANOX <span>SECURITY</span></h2>
-
-    <p>Your Safety, Our Priority</p>
-
-    <div class="footer-links">
-        <a href="#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#about">About Us</a>
-        <a href="#booking">Book Security</a>
-        <a href="#contact">Contact</a>
-    </div>
-
-    <p class="copyright">
-        © 2026 MANOX GLOBAL SECURITY SERVICES LIMITED.
-        All Rights Reserved.
-    </p>
-
-</footer>
-
-
-<!-- JAVASCRIPT -->
-<script>
-
-// SPLASH SCREEN: 5 SECONDS
-document.addEventListener("DOMContentLoaded", function () {
-
-    setTimeout(function () {
-
-        document.getElementById("splash-screen")
-            .classList.add("hide");
-
-    }, 5000);
-
-});
-
-
-// MOBILE NAVIGATION
-const menuToggle = document.getElementById("menu-toggle");
-const navLinks = document.getElementById("nav-links");
-
-menuToggle.addEventListener("click", function () {
-
-    navLinks.classList.toggle("active");
-
-});
-
-
-// CLOSE MOBILE MENU AFTER CLICKING A LINK
-document.querySelectorAll(".nav-links a").forEach(function (link) {
-
-    link.addEventListener("click", function () {
-
-        navLinks.classList.remove("active");
-
-    });
-
-});
-
-
-// BOOKING THROUGH WHATSAPP
-document.getElementById("booking-form")
-    .addEventListener("submit", function(event) {
-
-        event.preventDefault();
-
-        const name = document.getElementById("client-name").value;
-        const phone = document.getElementById("client-phone").value;
-        const service = document.getElementById("service-type").value;
-        const location = document.getElementById("client-location").value;
-        const message = document.getElementById("client-message").value;
-
-
-        const whatsappMessage =
-            "MANOX SECURITY BOOKING REQUEST\n\n" +
-            "Name: " + name + "\n" +
-            "Phone: " + phone + "\n" +
-            "Service: " + service + "\n" +
-            "Location: " + location + "\n" +
-            "Requirements: " + message;
-
-
-        const whatsappURL =
-            "https://wa.me/254743120434?text=" +
-            encodeURIComponent(whatsappMessage);
-
-
-        window.open(whatsappURL, "_blank");
-
-    });
-
-</script>
+    <script>
+
+        // Loading screen
+        window.addEventListener("load", function () {
+            setTimeout(function () {
+                document.getElementById("loader").classList.add("loader-hidden");
+            }, 1500);
+        });
+
+        // Mobile navigation
+        document.getElementById("menu-toggle").addEventListener("click", function () {
+            document.getElementById("nav-links").classList.toggle("active");
+        });
+
+        document.querySelectorAll(".nav-links a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                document.getElementById("nav-links").classList.remove("active");
+            });
+        });
+
+        // Gallery viewer
+        function openGallery(source) {
+            document.getElementById("gallery-large-image").src = source;
+            document.getElementById("gallery-viewer").classList.add("viewer-active");
+        }
+
+        function closeGallery() {
+            document.getElementById("gallery-viewer").classList.remove("viewer-active");
+        }
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                closeGallery();
+            }
+        });
+
+        // WhatsApp and SMS contact popup
+        const contactToggle = document.getElementById("contact-toggle");
+        const contactPopup = document.getElementById("contact-popup");
+
+        contactToggle.addEventListener("click", function () {
+            const isOpen = contactPopup.classList.toggle("popup-open");
+            contactToggle.setAttribute("aria-expanded", isOpen);
+        });
+
+        // Close popup when clicking outside it
+        document.addEventListener("click", function (event) {
+            const container = document.querySelector(".contact-popup-container");
+
+            if (!container.contains(event.target)) {
+                contactPopup.classList.remove("popup-open");
+                contactToggle.setAttribute("aria-expanded", "false");
+            }
+        });
+
+        // Current year
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+    </script>
 
 </body>
 </html>
