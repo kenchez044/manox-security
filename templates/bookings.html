@@ -44,13 +44,23 @@
             text-decoration: none;
             border-radius: 5px;
             font-weight: bold;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
         }
 
-        .table-container {
+        .section {
             background: white;
             padding: 20px;
             border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            color: #071426;
+            border-bottom: 3px solid #c99a32;
+            padding-bottom: 12px;
+        }
+
+        .table-container {
             overflow-x: auto;
         }
 
@@ -81,13 +91,15 @@
         }
 
         select {
+            width: 100%;
             padding: 9px;
             border: 1px solid #ccc;
             border-radius: 5px;
         }
 
         button {
-            padding: 10px 14px;
+            width: 100%;
+            padding: 10px;
             background: #071426;
             color: white;
             border: none;
@@ -106,6 +118,38 @@
             flex-direction: column;
             gap: 5px;
         }
+
+        .delete-btn {
+            background: #c0392b;
+            color: white;
+        }
+
+        .delete-btn:hover {
+            background: #922b21;
+            color: white;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .empty {
+            padding: 20px;
+            text-align: center;
+            color: #777;
+        }
     </style>
 </head>
 
@@ -120,81 +164,249 @@
         Back to Dashboard
     </a>
 
-    <div class="table-container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
 
-        <h2>Security Booking Requests</h2>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Booking ID</th>
-                    <th>Client Name</th>
-                    <th>Phone</th>
-                    <th>Service</th>
-                    <th>Location</th>
-                    <th>Requirements</th>
-                    <th>Booking Date</th>
-                    <th>Status</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
+    <!-- NEW BOOKINGS -->
 
-            <tbody>
-                {% for booking in bookings %}
-                <tr>
-                    <td>{{ booking.booking_id }}</td>
-                    <td>{{ booking.full_name }}</td>
-                    <td>{{ booking.phone }}</td>
-                    <td>{{ booking.service_type }}</td>
-                    <td>{{ booking.booking_location }}</td>
-                    <td>{{ booking.requirements or 'Not provided' }}</td>
-                    <td>{{ booking.booking_date }}</td>
+    <div class="section">
 
-                    <td class="status">
-                        {{ booking.status }}
-                    </td>
+        <h2>New Bookings</h2>
 
-                    <td>
-                        <form
-                            class="action-form"
-                            action="/admin/bookings/update/{{ booking.booking_id }}"
-                            method="POST"
-                        >
+        <div class="table-container">
 
-                            <select name="status" required>
-                                <option value="Pending"
-                                    {% if booking.status == 'Pending' %}selected{% endif %}>
-                                    Pending
-                                </option>
+            <table>
 
-                                <option value="Approved"
-                                    {% if booking.status == 'Approved' %}selected{% endif %}>
-                                    Approved
-                                </option>
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Client Name</th>
+                        <th>Phone</th>
+                        <th>Service</th>
+                        <th>Location</th>
+                        <th>Requirements</th>
+                        <th>Booking Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
 
-                                <option value="Rejected"
-                                    {% if booking.status == 'Rejected' %}selected{% endif %}>
-                                    Rejected
-                                </option>
-                            </select>
+                <tbody>
 
-                            <button type="submit">
-                                Update Status
-                            </button>
+                    {% set new_found = namespace(value=false) %}
 
-                        </form>
-                    </td>
-                </tr>
+                    {% for booking in bookings %}
 
-                {% else %}
-                <tr>
-                    <td colspan="9">No bookings registered yet.</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+                        {% if booking.status != 'Attended' %}
+
+                            {% set new_found.value = true %}
+
+                            <tr>
+
+                                <td>{{ booking.booking_id }}</td>
+                                <td>{{ booking.full_name }}</td>
+                                <td>{{ booking.phone }}</td>
+                                <td>{{ booking.service_type }}</td>
+                                <td>{{ booking.booking_location }}</td>
+                                <td>{{ booking.requirements or 'Not provided' }}</td>
+                                <td>{{ booking.booking_date }}</td>
+
+                                <td class="status">
+                                    {{ booking.status }}
+                                </td>
+
+                                <td>
+
+                                    <form
+                                        class="action-form"
+                                        action="/admin/bookings/update/{{ booking.booking_id }}"
+                                        method="POST">
+
+                                        <select
+                                            name="status"
+                                            class="booking-status"
+                                            required>
+
+                                            <option value="Pending">Pending</option>
+                                            <option value="Approved">Approved</option>
+                                            <option value="Rejected">Rejected</option>
+                                            <option value="Attended">Attended</option>
+
+                                        </select>
+
+                                        <button type="submit">
+                                            Update Status
+                                        </button>
+
+                                    </form>
+
+                                    <form
+                                        method="POST"
+                                        action="/admin/bookings/delete/{{ booking.booking_id }}"
+                                        onsubmit="return confirm('Are you sure you want to delete this booking?');">
+
+                                        <button type="submit" class="delete-btn">
+                                            Delete Booking
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                    {% if not new_found.value %}
+                        <tr>
+                            <td colspan="9" class="empty">
+                                No new bookings available.
+                            </td>
+                        </tr>
+                    {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
 
     </div>
+
+
+    <!-- ATTENDED BOOKINGS -->
+
+    <div class="section">
+
+        <h2>Attended Bookings</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Client Name</th>
+                        <th>Phone</th>
+                        <th>Service</th>
+                        <th>Location</th>
+                        <th>Requirements</th>
+                        <th>Booking Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% set attended_found = namespace(value=false) %}
+
+                    {% for booking in bookings %}
+
+                        {% if booking.status == 'Attended' %}
+
+                            {% set attended_found.value = true %}
+
+                            <tr>
+
+                                <td>{{ booking.booking_id }}</td>
+                                <td>{{ booking.full_name }}</td>
+                                <td>{{ booking.phone }}</td>
+                                <td>{{ booking.service_type }}</td>
+                                <td>{{ booking.booking_location }}</td>
+                                <td>{{ booking.requirements or 'Not provided' }}</td>
+                                <td>{{ booking.booking_date }}</td>
+
+                                <td class="status">
+                                    {{ booking.status }}
+                                </td>
+
+                                <td>
+
+                                    <form
+                                        class="action-form"
+                                        action="/admin/bookings/update/{{ booking.booking_id }}"
+                                        method="POST">
+
+                                        <select
+                                            name="status"
+                                            class="booking-status"
+                                            required>
+
+                                            <option value="Pending">Pending</option>
+                                            <option value="Approved">Approved</option>
+                                            <option value="Rejected">Rejected</option>
+                                            <option value="Attended">Attended</option>
+
+                                        </select>
+
+                                        <button type="submit">
+                                            Update Status
+                                        </button>
+
+                                    </form>
+
+                                    <form
+                                        method="POST"
+                                        action="/admin/bookings/delete/{{ booking.booking_id }}"
+                                        onsubmit="return confirm('Are you sure you want to delete this booking?');">
+
+                                        <button type="submit" class="delete-btn">
+                                            Delete Booking
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                    {% if not attended_found.value %}
+                        <tr>
+                            <td colspan="9" class="empty">
+                                No attended bookings yet.
+                            </td>
+                        </tr>
+                    {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <script>
+        document.querySelectorAll("tbody tr").forEach(function(row) {
+
+            const statusCell = row.querySelector(".status");
+            const statusSelect = row.querySelector(".booking-status");
+
+            if (statusCell && statusSelect) {
+
+                const currentStatus = statusCell.textContent.trim();
+
+                statusSelect.value = currentStatus;
+
+            }
+
+        });
+    </script>
 
 </body>
 </html>

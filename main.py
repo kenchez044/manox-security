@@ -224,6 +224,74 @@ def admin_clients():
         connection.close()
 
 # ==========================================
+# DELETE CLIENT
+# ==========================================
+
+@app.route(
+    "/admin/clients/delete/<int:client_id>",
+    methods=["POST"]
+)
+def delete_client(client_id):
+
+    if "admin_id" not in session:
+        return redirect("/admin/login")
+
+    connection = get_db_connection()
+
+    if connection is None:
+        return "Database connection failed.", 503
+
+    cursor = None
+
+    try:
+        cursor = connection.cursor()
+
+        cursor.execute(
+            """
+            SELECT booking_id
+            FROM bookings
+            WHERE client_id = %s
+            LIMIT 1
+            """,
+            (client_id,)
+        )
+
+        if cursor.fetchone():
+            flash(
+                "This client cannot be deleted because they have existing bookings.",
+                "error"
+            )
+        else:
+            cursor.execute(
+                """
+                DELETE FROM clients
+                WHERE client_id = %s
+                """,
+                (client_id,)
+            )
+
+            connection.commit()
+
+            if cursor.rowcount == 0:
+                flash("Client record not found.", "error")
+            else:
+                flash("Client deleted successfully.", "success")
+
+    except Exception as e:
+        connection.rollback()
+        print("Client deletion error:", e)
+        flash("Unable to delete this client.", "error")
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+        connection.close()
+
+    return redirect("/admin/clients")
+
+
+# ==========================================
 # ADMIN DASHBOARD
 # ==========================================
 
@@ -1080,6 +1148,82 @@ def admin_bookings():
 
         connection.close()
 # ==========================================
+# DELETE BOOKING
+# ==========================================
+
+@app.route(
+    "/admin/bookings/delete/<int:booking_id>",
+    methods=["POST"]
+)
+def delete_booking(booking_id):
+
+    if "admin_id" not in session:
+        return redirect("/admin/login")
+
+    connection = get_db_connection()
+
+    if connection is None:
+        return "Database connection failed.", 503
+
+    cursor = None
+
+    try:
+        cursor = connection.cursor()
+
+        # Check whether the booking has payment records
+        cursor.execute(
+            """
+            SELECT payment_id
+            FROM payments
+            WHERE booking_id = %s
+            LIMIT 1
+            """,
+            (booking_id,)
+        )
+
+        payment = cursor.fetchone()
+
+        if payment:
+            flash(
+                "This booking cannot be deleted because it has associated payment records.",
+                "error"
+            )
+
+        else:
+            # Delete booking only if no payment records exist
+            cursor.execute(
+                """
+                DELETE FROM bookings
+                WHERE booking_id = %s
+                """,
+                (booking_id,)
+            )
+
+            connection.commit()
+
+            if cursor.rowcount == 0:
+                flash("Booking record not found.", "error")
+            else:
+                flash("Booking deleted successfully.", "success")
+
+    except Exception as e:
+        connection.rollback()
+        print("Booking deletion error:", e)
+
+        flash(
+            "Unable to delete this booking. Please check the database.",
+            "error"
+        )
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+        connection.close()
+
+    return redirect("/admin/bookings")
+
+# ==========================================
 # PROFESSIONAL MANOX PDF REPORT
 # ==========================================
 
@@ -1539,7 +1683,8 @@ def update_booking_status(booking_id):
     allowed_statuses = [
         "Pending",
         "Approved",
-        "Rejected"
+        "Rejected",
+        "Attended"
     ]
 
     if new_status not in allowed_statuses:
@@ -1567,14 +1712,34 @@ def update_booking_status(booking_id):
         connection.commit()
 
         if cursor.rowcount == 0:
-            return "Booking record not found or status unchanged.", 404
+            cursor.execute(
+                """
+                SELECT booking_id
+                FROM bookings
+                WHERE booking_id = %s
+                """,
+                (booking_id,)
+            )
+
+            if cursor.fetchone() is None:
+                flash("Booking record not found.", "error")
+            else:
+                flash("Booking status is already up to date.", "success")
+        else:
+            flash(
+                "Booking status updated successfully.",
+                "success"
+            )
 
         return redirect("/admin/bookings")
 
     except Exception as e:
         connection.rollback()
         print("Booking status update error:", e)
-        return "Unable to update booking status.", 500
+
+        flash("Unable to update booking status.", "error")
+
+        return redirect("/admin/bookings")
 
     finally:
         if cursor is not None:
