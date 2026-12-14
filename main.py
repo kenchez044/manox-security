@@ -20,6 +20,18 @@ from reportlab.lib.enums import TA_CENTER, TA_LEFT
 app = Flask(__name__)
 
 app.secret_key = os.getenv("MANOX_SECRET_KEY")
+@app.route("/robots.txt")
+def robots_txt():
+    content = """User-agent: *
+Allow: /
+
+Disallow: /admin/
+
+Sitemap: https://manox-security.onrender.com/sitemap.xml
+"""
+    response = make_response(content)
+    response.headers["Content-Type"] = "text/plain"
+    return response
 @app.route("/google9e1ee3347d9be71c.html")
 def google_verification():
     file_path = os.path.join(
